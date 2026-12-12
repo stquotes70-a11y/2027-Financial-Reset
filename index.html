@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Financial Reset — Interactive Free Demo | Zeloura Design</title>
+<style>
+:root{
+  --bg:#F8F6F3; --paper:#FFFFFF; --cream:#EFECE6; --sand:#E8DFD3;
+  --sage:#5E856F; --sage-md:#9BB8A6; --sage-sf:#E4ECE7;
+  --blush:#C98A7E; --blush-md:#E2B9B0; --blush-sf:#F6EAE7;
+  --gold:#D4A86A; --slate:#8EA3B0;
+  --text:#2A2E2C; --muted:#6E7370; --dark:#2F4338; --border:#DDD7CE;
+}
+body.dark{
+  --bg:#0E1513; --paper:#16201D; --cream:#1E2A26; --sand:#121B18;
+  --sage:#4BA882; --sage-md:#3B8768; --sage-sf:#182C24;
+  --blush:#E08E7E; --blush-md:#8E5146; --blush-sf:#2B1D1B;
+  --text:#EFF5F2; --muted:#9EB2AA; --dark:#FFFFFF; --border:#273732;
+}
+body.dark select, body.dark input{background:#121B18;color:#EFF5F2;border-color:#2F423B}
+body.dark tr:hover td{background:#1C2824}
+body.dark .btn-out{background:#16201D;color:#EFF5F2;border-color:#2F423B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;min-height:100vh}
+.topbar{background:var(--sand);border-bottom:3px solid var(--sage);padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.brand h1{font-family:Georgia,"Times New Roman",serif;font-size:21px;color:var(--dark);letter-spacing:-0.3px}
+.brand p{font-size:12px;color:var(--muted);margin-top:2px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.btn-sage{background:var(--sage);color:#fff}.btn-sage:hover{background:#4d6f5c}
+.btn-blush{background:var(--blush);color:#fff}.btn-blush:hover{background:#b5766a}
+.btn-out{background:var(--paper);color:var(--dark);border:1px solid var(--border)}.btn-out:hover{background:var(--cream)}
+select,input{font-family:inherit;font-size:13px;border:1px solid var(--border);border-radius:7px;padding:7px 9px;background:#fff;color:var(--text)}
+select:focus,input:focus{outline:2px solid var(--sage-md);border-color:var(--sage)}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab-btn{background:var(--paper);border:1px solid var(--border);color:var(--muted);padding:9px 15px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.tab-btn.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+.panel{display:none}.panel.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--paper);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(42,46,44,.04)}
+.kpi-h{font-size:11px;font-weight:800;letter-spacing:.7px;color:#fff;padding:6px 12px;text-transform:uppercase}
+.kpi-h.sage{background:var(--sage)}.kpi-h.blush{background:var(--blush)}
+.kpi-v{font-size:24px;font-weight:800;color:var(--dark);padding:12px 12px 4px}
+.kpi-s{font-size:11.5px;color:var(--muted);padding:0 12px 10px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:18px}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(42,46,44,.04);margin-bottom:16px}
+.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cream)}
+.card-h h2{font-family:Georgia,serif;font-size:16.5px;color:var(--dark)}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.b-sage{background:var(--sage-sf);color:var(--dark)}.b-blush{background:var(--blush-sf);color:#8d4d42}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--cream);color:var(--dark);font-weight:700;text-align:left;padding:9px 10px;border-bottom:2px solid var(--border);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--cream);vertical-align:middle}
+tr:hover td{background:#fcfbf9}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.sim-bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--sage-sf);padding:14px 16px;border-radius:12px;margin-bottom:16px;border:1px solid var(--sage-md)}
+.sim-grp{display:flex;flex-direction:column;gap:4px;min-width:190px}
+.sim-grp label{font-size:11.5px;font-weight:800;color:var(--dark);text-transform:uppercase;letter-spacing:.4px}
+input[type=range]{padding:0;border:none;background:transparent;accent-color:var(--sage);cursor:pointer;width:230px}
+.donut-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.leg-item{display:flex;align-items:center;gap:7px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.prog-bg{background:var(--cream);border-radius:99px;height:10px;overflow:hidden;min-width:100px}
+.prog-fill{background:var(--sage);height:100%;border-radius:99px;transition:.25s}
+.nospend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.ns-day{border:1px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;background:var(--paper);font-size:12px;font-weight:700;user-select:none}
+.ns-day.win{background:var(--sage);color:#fff;border-color:var(--sage)}
+.ns-day.slip{background:var(--blush-sf);color:#8d4d42;border-color:var(--blush-md)}
+.form-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);align-items:end}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:11px;font-weight:700;color:var(--muted)}
+.del-btn{background:transparent;border:none;color:#b85b50;font-weight:800;cursor:pointer;font-size:14px;padding:3px 7px;border-radius:5px}.del-btn:hover{background:var(--blush-sf)}
+@media(max-width:520px){html,body{overflow-x:hidden;max-width:100%}.topbar{padding:10px 12px}.wrap{padding:10px 12px 50px}.controls{gap:5px}.btn{font-size:11px;padding:6px 8px}.tab-btn{font-size:11px;padding:6px 9px}.brand h1{font-size:17px}.brand p{font-size:10.5px;line-height:1.3}.kpi-grid{grid-template-columns:1fr 1fr;gap:8px}.kpi-v{font-size:19px}.card{padding:12px}.card-h h2{font-size:14px}.badge{white-space:nowrap;font-size:10px}}
+@media print{.topbar,.tabs,.form-row,.btn,.del-btn{display:none!important}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+
+.demo-banner{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#1F332B,#2F4A3E,#1F332B);color:#EFF5F2;padding:9px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;border-bottom:2px solid #4BA882;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.demo-banner .demo-cta{background:#4BA882;color:#fff;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;text-decoration:none;transition:.15s;white-space:nowrap}
+.demo-banner .demo-cta:hover{background:#3B8E6C;transform:translateY(-1px)}
+.topbar{top:42px}
+@media(max-width:680px){.topbar{position:static}.demo-banner{font-size:11.5px;padding:8px 10px;text-align:center}}
+.demo-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#16201D;color:#EFF5F2;border:1.5px solid #4BA882;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:999;display:flex;align-items:center;gap:12px;opacity:0;transition:transform .28s ease,opacity .28s ease;max-width:92vw}
+.demo-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.demo-toast a{background:#E08E7E;color:#111917;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.demo-footer{text-align:center;margin-top:26px;padding:18px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+.demo-footer a{color:var(--sage);font-weight:800;text-decoration:none}
+.demo-footer a:hover{text-decoration:underline}
+@media print{.demo-banner,.demo-toast,.demo-footer{display:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-banner">
+  <span>✨ Interactive Free Demo (2 test entries · resets on refresh · exports locked)</span>
+  <a class="demo-cta" href="https://www.etsy.com/shop/ZelouraDesign" target="_blank" rel="noopener">Get Full App + Excel + Sheets + PDFs on Etsy →</a>
+</div>
+
+
+<div class="topbar">
+  <div class="brand">
+    <h1>Hello, Alex — 2027 Financial Reset</h1>
+    <p>100% Offline App • Light &amp; Midnight Dark Mode • Debt Snowball/Avalanche (0% APR Fixed)</p>
+  </div>
+  <div class="controls">
+    <button class="btn btn-out" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <select id="currSel" onchange="setCurrency(this.value)" title="Currency">
+      <option value="$">USD ($)</option>
+      <option value="£">GBP (£)</option>
+      <option value="€">EUR (€)</option>
+      <option value="CA$">CAD (CA$)</option>
+      <option value="AU$">AUD (AU$)</option>
+    </select>
+    <button class="btn btn-out" onclick="loadSample()">Load Demo Data</button>
+    <button class="btn btn-out" onclick="clearBlank()">Start Fresh Blank</button>
+    <button class="btn btn-sage" onclick="exportBackup()">🔒 Export Backup</button>
+    <button class="btn btn-out" onclick="demoLock('Backup Import')">🔒 Import</button>
+    <input id="impFile" type="file" accept=".json" style="display:none" onchange="importBackup(event)">
+    <button class="btn btn-blush" onclick="demoLock('Print & PDF Summary')">🔒 Print Summary</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('dash',this)">Executive Dashboard</button>
+    <button class="tab-btn" onclick="showTab('debt',this)">Debt Snowball & Avalanche</button>
+    <button class="tab-btn" onclick="showTab('subs',this)">Subscriptions & Cancel Audit</button>
+    <button class="tab-btn" onclick="showTab('bills',this)">Monthly Bills & Paychecks</button>
+    <button class="tab-btn" onclick="showTab('save',this)">Savings & Emergency</button>
+    <button class="tab-btn" onclick="showTab('nw',this)">Net Worth Tracker</button>
+    <button class="tab-btn" onclick="showTab('nospend',this)">No-Spend & Account Vault</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="tab-dash" class="panel active">
+    <div class="kpi-grid" id="dashKpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h"><h2>Debt Payoff Progress</h2><span class="badge b-sage" id="dashStrategyBadge">SNOWBALL</span></div>
+        <div class="donut-box" id="debtDonutBox"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Active Subscriptions by Category</h2><span class="badge b-blush" id="dashSubSavedBadge"></span></div>
+        <div class="donut-box" id="subDonutBox"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>2027 Monthly Remaining Debt Projection (Next 24 Months)</h2><span class="badge b-sage" id="dashFreeDateBadge"></span></div>
+      <div id="debtChartWrap"></div>
+    </div>
+  </div>
+
+  <!-- DEBT SIMULATOR -->
+  <div id="tab-debt" class="panel">
+    <div class="sim-bar">
+      <div class="sim-grp">
+        <label>Payoff Strategy</label>
+        <select id="debtStrategy" onchange="state.strategy=this.value;saveAndRender()">
+          <option value="Snowball">Debt Snowball (Smallest Bal First)</option>
+          <option value="Avalanche">Debt Avalanche (Highest APR First)</option>
+        </select>
+      </div>
+      <div class="sim-grp">
+        <label>Extra Monthly Boost: <span id="boostLbl" style="color:var(--sage)"></span></label>
+        <input id="extraBoost" type="range" min="0" max="2000" step="25" oninput="state.extraBoost=+this.value;saveAndRender()">
+      </div>
+      <div class="sim-grp">
+        <label>Reset Start Month</label>
+        <input id="startDateInp" type="month" onchange="state.startMonth=this.value;saveAndRender()">
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-size:12px;color:var(--muted);font-weight:700">EST. INTEREST SAVED VS MIN ONLY</div>
+        <div id="interestSavedBox" style="font-size:22px;font-weight:800;color:var(--sage)"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>Debt Accounts (Supports 0% APR & Future Start Month)</h2><span class="badge b-blush" id="debtMosSummary"></span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Order</th><th>Account Name</th><th>Category</th><th class="num">Orig Bal</th><th class="num">Current Bal</th><th class="num">APR %</th><th class="num">Min Pay</th><th class="num">Start Mo #</th><th>Payoff Month</th><th class="num">Total Int</th><th></th></tr></thead>
+          <tbody id="debtTbody"></tbody>
+        </table>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Account</label><input id="d_name" placeholder="e.g. Store Card 0%"></div>
+        <div class="fg"><label>Category</label><select id="d_cat"><option>Credit Card</option><option>0% APR BNPL</option><option>Auto Loan</option><option>Student Loan</option><option>Medical / Personal</option></select></div>
+        <div class="fg"><label>Orig Bal</label><input id="d_orig" type="number" step="0.01" style="width:95px"></div>
+        <div class="fg"><label>Current Bal</label><input id="d_cur" type="number" step="0.01" style="width:95px"></div>
+        <div class="fg"><label>APR %</label><input id="d_apr" type="number" step="0.1" value="0" style="width:75px"></div>
+        <div class="fg"><label>Min Pay</label><input id="d_min" type="number" step="1" style="width:85px"></div>
+        <div class="fg"><label>Start Mo</label><input id="d_stm" type="number" min="1" max="36" value="1" style="width:68px"></div>
+        <button class="btn btn-sage" onclick="addDebt()">+ Add Debt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTIONS -->
+  <div id="tab-subs" class="panel">
+    <div class="kpi-grid" id="subKpis"></div>
+    <div class="card">
+      <div class="card-h"><h2>Recurring Subscriptions & Cancel Savings Audit</h2><span class="badge b-sage">Toggle Status to Track Savings</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Category</th><th>Cycle</th><th class="num">Billed</th><th class="num">Monthly Eq.</th><th>Status</th><th>Notes</th><th></th></tr></thead>
+          <tbody id="subTbody"></tbody>
+        </table>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Service</label><input id="s_name" placeholder="e.g. Streaming App"></div>
+        <div class="fg"><label>Category</label><select id="s_cat"><option>Streaming & TV</option><option>Software & Apps</option><option>Cloud & AI</option><option>Fitness & Health</option><option>Shopping & Box</option><option>News & Other</option></select></div>
+        <div class="fg"><label>Cycle</label><select id="s_cyc"><option>Monthly</option><option>Annual</option><option>Quarterly</option></select></div>
+        <div class="fg"><label>Amount</label><input id="s_amt" type="number" step="0.01" style="width:90px"></div>
+        <div class="fg"><label>Status</label><select id="s_st"><option>Active</option><option>Cancelled</option><option>Paused</option></select></div>
+        <div class="fg"><label>Note</label><input id="s_nt" placeholder="Keep / cancel note"></div>
+        <button class="btn btn-sage" onclick="addSub()">+ Add Subscription</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILLS -->
+  <div id="tab-bills" class="panel">
+    <div class="kpi-grid" id="billKpis"></div>
+    <div class="card">
+      <div class="card-h"><h2>Monthly Bills & Paycheck Window (1st–15th vs 16th–31st)</h2><span class="badge b-blush">Click Status Badge to Toggle Paid</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Bill Name</th><th>Category</th><th class="num">Due Day</th><th>Paycheck Window</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody id="billTbody"></tbody>
+        </table>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Bill Name</label><input id="b_name" placeholder="e.g. Electric"></div>
+        <div class="fg"><label>Category</label><select id="b_cat"><option>Housing / Rent</option><option>Utilities</option><option>Insurance</option><option>Phone & Internet</option><option>Childcare</option><option>Other</option></select></div>
+        <div class="fg"><label>Due Day</label><input id="b_day" type="number" min="1" max="31" value="1" style="width:70px"></div>
+        <div class="fg"><label>Amount</label><input id="b_amt" type="number" step="0.01" style="width:95px"></div>
+        <button class="btn btn-sage" onclick="addBill()">+ Add Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVINGS -->
+  <div id="tab-save" class="panel">
+    <div class="card">
+      <div class="card-h"><h2>Emergency Fund & Sinking Funds</h2><span class="badge b-sage" id="saveTotBadge"></span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Goal Bucket</th><th>Type</th><th class="num">Saved</th><th class="num">Target</th><th>Progress</th><th>Update Saved</th><th></th></tr></thead>
+          <tbody id="saveTbody"></tbody>
+        </table>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Bucket</label><input id="sv_name" placeholder="e.g. Auto Repair"></div>
+        <div class="fg"><label>Type</label><select id="sv_tp"><option>Emergency Fund</option><option>Sinking Fund</option><option>Long-Term Goal</option></select></div>
+        <div class="fg"><label>Saved</label><input id="sv_cur" type="number" step="1" style="width:90px"></div>
+        <div class="fg"><label>Target</label><input id="sv_tgt" type="number" step="1" style="width:90px"></div>
+        <button class="btn btn-sage" onclick="addGoal()">+ Add Goal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NET WORTH -->
+  <div id="tab-nw" class="panel">
+    <div class="card">
+      <div class="card-h"><h2>Assets vs Auto-Linked Liabilities</h2><span class="badge b-sage" id="nwBadge"></span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Asset Account</th><th>Category</th><th class="num">Current Value</th><th></th></tr></thead>
+          <tbody id="nwTbody"></tbody>
+        </table>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Asset Name</label><input id="a_name" placeholder="e.g. Roth IRA"></div>
+        <div class="fg"><label>Category</label><select id="a_cat"><option>Cash / HYSA</option><option>Retirement</option><option>Investments</option><option>Property / Other</option></select></div>
+        <div class="fg"><label>Value</label><input id="a_val" type="number" step="1" style="width:110px"></div>
+        <button class="btn btn-sage" onclick="addAsset()">+ Add Asset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NO SPEND & VAULT -->
+  <div id="tab-nospend" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h"><h2>31-Day No-Spend Challenge</h2><span class="badge b-sage" id="nsBadge">Tap day to toggle</span></div>
+        <div class="nospend-grid" id="nsGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Offline Account & Password Hint Directory</h2><span class="badge b-blush">Stored Locally Only</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Platform</th><th>Login / Username</th><th>Password Hint Location</th><th></th></tr></thead>
+            <tbody id="pwTbody"></tbody>
+          </table>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Platform</label><input id="p_name" placeholder="Chase Bank"></div>
+          <div class="fg"><label>Username</label><input id="p_usr" placeholder="user@email.com"></div>
+          <div class="fg"><label>Hint / Safe Sheet</label><input id="p_hint" placeholder="Vault #1"></div>
+          <button class="btn btn-blush" onclick="addVault()">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="demo-footer">
+  Zeloura Design • 2027 Financial Reset Interactive Demo •
+  <a href="https://www.etsy.com/shop/ZelouraDesign" target="_blank" rel="noopener">Unlock Full Offline App + Excel + Google Sheets + 6-Pg Binder on Etsy →</a>
+</div>
+<div id="demoToast" class="demo-toast"><span id="demoToastMsg"></span><a href="https://www.etsy.com/shop/ZelouraDesign" target="_blank" rel="noopener">Get Full Version →</a></div>
+<script>
+const KEY = "financial_reset_2027_v1";
+const IS_DEMO = true;
+const ETSY_URL = "https://www.etsy.com/shop/ZelouraDesign";
+const DEMO_MAX_ADDS = 2;
+let demoAddedCount = 0;
+let demoToastTimer = null;
+function showDemoToast(msg){
+  const el = document.getElementById('demoToast');
+  document.getElementById('demoToastMsg').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(demoToastTimer);
+  demoToastTimer = setTimeout(()=>el.classList.remove('show'), 4200);
+}
+function demoLock(feature){
+  showDemoToast('🔒 ' + feature + ' is unlocked in the Full Version on Etsy!');
+}
+function checkDemoAddLimit(){
+  if(IS_DEMO && demoAddedCount >= DEMO_MAX_ADDS){
+    showDemoToast('🔒 Demo limit (2 test entries) reached — Get the full unlimited offline app on Etsy!');
+    return false;
+  }
+  if(IS_DEMO) demoAddedCount++;
+  return true;
+}
+const SAMPLE = () => ({
+  currency: "$", strategy: "Snowball", extraBoost: 350, startMonth: "2027-01",
+  debts: [
+    {id:1, name:"BNPL Affirm Laptop (0%)", cat:"0% APR BNPL", orig:1440, cur:720, apr:0, min:120, stm:1},
+    {id:2, name:"Chase Sapphire Card", cat:"Credit Card", orig:4800, cur:3250, apr:21.9, min:130, stm:1},
+    {id:3, name:"Apple Card Financing (0%)", cat:"0% APR BNPL", orig:1800, cur:1500, apr:0, min:150, stm:3},
+    {id:4, name:"Capital One QuickSilver", cat:"Credit Card", orig:3600, cur:2900, apr:24.9, min:110, stm:1},
+    {id:5, name:"Honda Civic Auto Loan", cat:"Auto Loan", orig:14500, cur:9800, apr:5.9, min:345, stm:1},
+    {id:6, name:"Federal Student Loan", cat:"Student Loan", orig:16200, cur:14100, apr:4.8, min:215, stm:1}
+  ],
+  subs: [
+    {id:1, name:"Netflix Premium", cat:"Streaming & TV", cyc:"Monthly", amt:22.99, st:"Active", nt:"Family shared"},
+    {id:2, name:"Spotify Duo", cat:"Streaming & TV", cyc:"Monthly", amt:16.99, st:"Active", nt:"Keep"},
+    {id:3, name:"Amazon Prime", cat:"Shopping & Box", cyc:"Annual", amt:139.00, st:"Active", nt:"Annual billing"},
+    {id:4, name:"Adobe Creative Cloud", cat:"Software & Apps", cyc:"Monthly", amt:59.99, st:"Cancelled", nt:"Saved $719.88/yr!"},
+    {id:5, name:"iCloud+ 2TB", cat:"Cloud & AI", cyc:"Monthly", amt:9.99, st:"Active", nt:"Phone backup"},
+    {id:6, name:"ChatGPT Plus", cat:"Cloud & AI", cyc:"Monthly", amt:20.00, st:"Active", nt:"Productivity"},
+    {id:7, name:"Equinox / Gym Pass", cat:"Fitness & Health", cyc:"Monthly", amt:65.00, st:"Active", nt:"Compare local gym"},
+    {id:8, name:"Hulu + Disney Bundle", cat:"Streaming & TV", cyc:"Monthly", amt:24.99, st:"Cancelled", nt:"Saved $299.88/yr!"},
+    {id:9, name:"Microsoft 365 Family", cat:"Software & Apps", cyc:"Annual", amt:99.99, st:"Active", nt:"Annual renewal"},
+    {id:10, name:"New York Times Digital", cat:"News & Other", cyc:"Monthly", amt:17.00, st:"Active", nt:"Digital bundle"},
+    {id:11, name:"DoorDash DashPass", cat:"Shopping & Box", cyc:"Monthly", amt:9.99, st:"Cancelled", nt:"Saved $119.88/yr!"}
+  ],
+  bills: [
+    {id:1, name:"Apartment Rent", cat:"Housing / Rent", day:1, amt:1850, paid:true},
+    {id:2, name:"Geico Auto Insurance", cat:"Insurance", day:4, amt:148, paid:true},
+    {id:3, name:"City Electric & Gas", cat:"Utilities", day:8, amt:135, paid:true},
+    {id:4, name:"Verizon Fiber + Mobile", cat:"Phone & Internet", day:12, amt:118, paid:true},
+    {id:5, name:"Water & Trash", cat:"Utilities", day:19, amt:52, paid:false},
+    {id:6, name:"Health / Dental Co-Pay", cat:"Insurance", day:24, amt:95, paid:false},
+    {id:7, name:"Storage / HOA Dues", cat:"Housing / Rent", day:28, amt:75, paid:false}
+  ],
+  goals: [
+    {id:1, name:"6-Mo Emergency Reserve", tp:"Emergency Fund", cur:6850, tgt:12000},
+    {id:2, name:"2027 Holiday & Gifts", tp:"Sinking Fund", cur:625, tgt:1500},
+    {id:3, name:"Car Repair & Tires", tp:"Sinking Fund", cur:950, tgt:1800},
+    {id:4, name:"Annual Travel Escapes", tp:"Sinking Fund", cur:1400, tgt:3000},
+    {id:5, name:"Home / Moving Deposit", tp:"Long-Term Goal", cur:3100, tgt:8000}
+  ],
+  assets: [
+    {id:1, name:"Checking & High-Yield Cash", cat:"Cash / HYSA", val:13200},
+    {id:2, name:"Retirement (401k / Roth IRA)", cat:"Retirement", val:32900},
+    {id:3, name:"Brokerage & Investments", cat:"Investments", val:8950}
+  ],
+  noSpend: Array.from({length:31},(_,i)=> i<14 ? (i===2||i===7?'slip':'win') : 'none'),
+  vault: [
+    {id:1, name:"Chase Banking", usr:"alex.reset@email.com", hint:"Bitwarden Vault #1"},
+    {id:2, name:"Fidelity 401k", usr:"alex.m.2027", hint:"Bitwarden Vault #4"},
+    {id:3, name:"Netflix Account", usr:"maya.home@email.com", hint:"Emergency Binder p.3"}
+  ]
+});
+
+let state = loadState();
+function loadState(){
+  if(IS_DEMO) return SAMPLE();
+  try{ const raw = localStorage.getItem(KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return SAMPLE();
+}
+function saveAndRender(){
+  if(!IS_DEMO){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  renderAll();
+}
+function loadSample(){ state = SAMPLE(); demoAddedCount = 0; saveAndRender(); showDemoToast("✨ Demo data reloaded!"); }
+function clearBlank(){
+  if(IS_DEMO){ demoLock("Blank 2027 Template"); return; }
+  if(!confirm("Clear all demo data and start with a blank 2027 template?")) return;
+  state = {currency:state.currency, strategy:"Snowball", extraBoost:0, startMonth:"2027-01", debts:[], subs:[], bills:[], goals:[], assets:[], noSpend:Array(31).fill('none'), vault:[]};
+  saveAndRender();
+}
+function setCurrency(c){ state.currency = c; saveAndRender(); }
+function fmt(n){ return state.currency + (Math.round((n||0)*100)/100).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2}); }
+function fmt0(n){ return state.currency + Math.round(n||0).toLocaleString(); }
+function addMonths(ym, m){
+  const [y,mo] = (ym||"2027-01").split("-").map(Number);
+  const dt = new Date(y, mo-1+m, 1);
+  return dt.toLocaleString("en-US",{month:"short",year:"numeric"});
+}
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function simulateDebt(debts, strategy, boost){
+  if(!debts.length) return {rows:[], months:0, totalInt:0, minOnlyInt:0, curve:[]};
+  const run = (strat, ex) => {
+    const ds = debts.map(d=>({...d, bal:+d.cur, paidInt:0, doneMo:d.cur<=0?0:null}));
+    const sorted = [...ds].sort((a,b)=> strat==="Snowball" ? (a.bal-b.bal || b.apr-a.apr) : (b.apr-a.apr || a.bal-b.bal));
+    const curve = [];
+    let mo = 0, totInt = 0;
+    while(mo < 240 && ds.some(d=>d.bal > 0.005)){
+      mo++;
+      let pool = ex;
+      ds.forEach(d=>{
+        if(d.bal <= 0.005 || mo < (d.stm||1)) return;
+        const interest = d.apr > 0 ? Math.round((d.bal * (d.apr/100)/12)*100)/100 : 0;
+        d.bal += interest; d.paidInt += interest; totInt += interest;
+      });
+      ds.forEach(d=>{
+        if(d.bal <= 0.005){ if(mo >= (d.stm||1)) pool += (+d.min||0); return; }
+        if(mo < (d.stm||1)) return;
+        const mp = Math.min(d.bal, +d.min||0);
+        d.bal -= mp;
+        if(d.bal <= 0.005){ d.bal = 0; if(d.doneMo===null) d.doneMo = mo; }
+      });
+      for(const d of sorted){
+        if(pool <= 0.005) break;
+        if(d.bal <= 0.005 || mo < (d.stm||1)) continue;
+        const apply = Math.min(d.bal, pool);
+        d.bal -= apply; pool -= apply;
+        if(d.bal <= 0.005){ d.bal = 0; if(d.doneMo===null) d.doneMo = mo; }
+      }
+      if(mo <= 24) curve.push({mo, bal: ds.reduce((s,d)=>s+d.bal,0)});
+    }
+    return {ds, sortedIds: sorted.map(x=>x.id), months: mo, totInt, curve};
+  };
+  const main = run(strategy, boost);
+  const base = run(strategy, 0);
+  return {
+    rows: debts.map(d=>{
+      const r = main.ds.find(x=>x.id===d.id);
+      return {...d, order: main.sortedIds.indexOf(d.id)+1, doneMo: r.doneMo||0, paidInt: r.paidInt};
+    }).sort((a,b)=>a.order-b.order),
+    months: main.months, totalInt: main.totInt, minOnlyInt: base.totInt, curve: main.curve
+  };
+}
+
+function subMonthly(s){
+  const a = +s.amt || 0;
+  return s.cyc==="Annual" ? a/12 : s.cyc==="Quarterly" ? a/3 : a;
+}
+
+function svgDonut(items, centerTop, centerSub){
+  const dark = document.body.classList.contains("dark");
+  const cTop = dark ? "#EFF5F2" : "#2F4338";
+  const cSub = dark ? "#9EB2AA" : "#6E7370";
+  const total = items.reduce((s,x)=>s+x.val,0);
+  if(total <= 0) return `<div style="color:var(--muted);padding:20px">Add data to see live breakdown chart.</div>`;
+  const r=58, cx=78, cy=78, circ=2*Math.PI*r;
+  let off=0;
+  const arcs = items.filter(x=>x.val>0).map(x=>{
+    const dash = (x.val/total)*circ;
+    const el = `<circle r="${r}" cx="${cx}" cy="${cy}" fill="transparent" stroke="${x.col}" stroke-width="24" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    off += dash;
+    return el;
+  }).join("");
+  const leg = items.filter(x=>x.val>0).map(x=>`<div class="leg-item"><span class="dot" style="background:${x.col}"></span><span><strong>${x.lbl}</strong>: ${fmt0(x.val)} (${Math.round(x.val/total*100)}%)</span></div>`).join("");
+  return `<svg width="156" height="156" viewBox="0 0 156 156">${arcs}<text x="78" y="75" text-anchor="middle" font-size="17" font-weight="800" fill="${cTop}">${centerTop}</text><text x="78" y="94" text-anchor="middle" font-size="10.5" fill="${cSub}">${centerSub}</text></svg><div class="legend">${leg}</div>`;
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  const isD = document.body.classList.contains("dark");
+  document.getElementById("themeBtn").textContent = isD ? "☀ Light Mode" : "🌙 Dark Mode";
+  state.theme = isD ? "dark" : "light";
+  saveAndRender();
+}
+
+function renderAll(){
+  document.getElementById("currSel").value = state.currency;
+  document.getElementById("debtStrategy").value = state.strategy;
+  document.getElementById("extraBoost").value = state.extraBoost;
+  document.getElementById("boostLbl").textContent = fmt0(state.extraBoost) + "/mo";
+  document.getElementById("startDateInp").value = state.startMonth;
+
+  const sim = simulateDebt(state.debts, state.strategy, state.extraBoost);
+  const totOrig = state.debts.reduce((s,d)=>s+(+d.orig||0),0);
+  const totDebt = state.debts.reduce((s,d)=>s+(+d.cur||0),0);
+  const paidOff = Math.max(0, totOrig - totDebt);
+  const subActiveMo = state.subs.filter(s=>s.st==="Active").reduce((s,x)=>s+subMonthly(x),0);
+  const subSavedYr = state.subs.filter(s=>s.st==="Cancelled").reduce((s,x)=>s+subMonthly(x)*12,0);
+  const billTot = state.bills.reduce((s,b)=>s+(+b.amt||0),0);
+  const assetTot = state.assets.reduce((s,a)=>s+(+a.val||0),0);
+  const nw = assetTot - totDebt;
+  const safeDay = Math.max(15, Math.round((6400 - billTot - subActiveMo - state.extraBoost - 1070) / 30));
+
+  document.getElementById("dashKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h sage">Safe to Spend Today</div><div class="kpi-v">${fmt0(safeDay)}/day</div><div class="kpi-s">After bills, subs &amp; debt</div></div>
+    <div class="kpi"><div class="kpi-h blush">Remaining Debt</div><div class="kpi-v">${fmt0(totDebt)}</div><div class="kpi-s">${sim.months} mos • Free ${addMonths(state.startMonth, Math.max(0,sim.months-1))}</div></div>
+    <div class="kpi"><div class="kpi-h sage">Debt Paid Off</div><div class="kpi-v">${fmt0(paidOff)}</div><div class="kpi-s">${totOrig?Math.round(paidOff/totOrig*100):0}% crushed</div></div>
+    <div class="kpi"><div class="kpi-h blush">Active Subs / Mo</div><div class="kpi-v">${fmt(subActiveMo)}</div><div class="kpi-s">Saved ${fmt0(subSavedYr)}/yr cancelled</div></div>
+    <div class="kpi"><div class="kpi-h sage">Net Worth</div><div class="kpi-v">${fmt0(nw)}</div><div class="kpi-s">Assets ${fmt0(assetTot)}</div></div>
+  `;
+
+  document.getElementById("dashStrategyBadge").textContent = state.strategy.toUpperCase();
+  document.getElementById("dashSubSavedBadge").textContent = "Saved " + fmt0(subSavedYr) + "/yr";
+  document.getElementById("dashFreeDateBadge").textContent = totDebt<=0 ? "DEBT FREE!" : "Debt Free: " + addMonths(state.startMonth, Math.max(0,sim.months-1));
+  document.getElementById("debtDonutBox").innerHTML = svgDonut([{lbl:"Paid Off",val:paidOff,col:"#5E856F"},{lbl:"Remaining Debt",val:totDebt,col:"#E2B9B0"}], totOrig?Math.round(paidOff/totOrig*100)+"%":"100%", "Paid Off");
+
+  const subCats = ["Streaming & TV","Software & Apps","Cloud & AI","Fitness & Health","Shopping & Box","News & Other"];
+  const cols = ["#5E856F","#9BB8A6","#C98A7E","#E2B9B0","#D4A86A","#8EA3B0"];
+  const subItems = subCats.map((c,i)=>({lbl:c, col:cols[i], val:state.subs.filter(s=>s.st==="Active"&&s.cat===c).reduce((sm,x)=>sm+subMonthly(x),0)}));
+  document.getElementById("subDonutBox").innerHTML = svgDonut(subItems, fmt0(subActiveMo), "Per Month");
+
+  // Curve bar chart
+  const cw = document.getElementById("debtChartWrap");
+  if(!sim.curve.length){ cw.innerHTML = `<div style="color:var(--muted);padding:12px">Add debts to preview payoff curve.</div>`; }
+  else {
+    const mx = Math.max(1, ...sim.curve.map(x=>x.bal), totDebt);
+    const bw = 28, gap = 10, h = 150, w = sim.curve.length*(bw+gap)+30;
+    const bars = sim.curve.map((pt,idx)=>{
+      const bh = Math.max(3, Math.round((pt.bal/mx)*(h-30)));
+      const x = 18 + idx*(bw+gap), y = h - 22 - bh;
+      return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="#9BB8A6"/><text x="${x+bw/2}" y="${h-6}" text-anchor="middle" font-size="10" fill="#6E7370">M${pt.mo}</text>`;
+    }).join("");
+    cw.innerHTML = `<div style="overflow-x:auto"><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${bars}</svg></div>`;
+  }
+
+  // Debt table
+  document.getElementById("interestSavedBox").textContent = fmt0(Math.max(0, sim.minOnlyInt - sim.totalInt));
+  document.getElementById("debtMosSummary").textContent = sim.months ? `${sim.months} Months • Free ${addMonths(state.startMonth, sim.months-1)}` : "Debt Free!";
+  document.getElementById("debtTbody").innerHTML = sim.rows.map(d=>`
+    <tr>
+      <td><strong>#${d.order}</strong></td><td><strong>${d.name}</strong></td><td>${d.cat}</td>
+      <td class="num">${fmt(d.orig)}</td><td class="num"><strong>${fmt(d.cur)}</strong></td>
+      <td class="num">${d.apr}%</td><td class="num">${fmt(d.min)}</td><td class="num">Mo ${d.stm||1}</td>
+      <td><span class="badge b-sage">${d.cur<=0?"Paid Off":addMonths(state.startMonth, Math.max(0,d.doneMo-1))}</span></td>
+      <td class="num">${fmt(d.paidInt)}</td>
+      <td><button class="del-btn" onclick="delItem('debts',${d.id})">×</button></td>
+    </tr>`).join("");
+
+  // Subs table
+  document.getElementById("subKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h blush">Active Monthly</div><div class="kpi-v">${fmt(subActiveMo)}</div></div>
+    <div class="kpi"><div class="kpi-h blush">Active Annual</div><div class="kpi-v">${fmt0(subActiveMo*12)}</div></div>
+    <div class="kpi"><div class="kpi-h sage">Saved / Year (Cancelled)</div><div class="kpi-v">${fmt0(subSavedYr)}</div></div>
+  `;
+  document.getElementById("subTbody").innerHTML = state.subs.map(s=>`
+    <tr>
+      <td><strong>${s.name}</strong></td><td>${s.cat}</td><td>${s.cyc}</td>
+      <td class="num">${fmt(s.amt)}</td><td class="num"><strong>${fmt(subMonthly(s))}</strong></td>
+      <td><select onchange="chgSubSt(${s.id},this.value)"><option ${s.st==='Active'?'selected':''}>Active</option><option ${s.st==='Cancelled'?'selected':''}>Cancelled</option><option ${s.st==='Paused'?'selected':''}>Paused</option></select></td>
+      <td style="color:var(--muted)">${s.nt||""}</td>
+      <td><button class="del-btn" onclick="delItem('subs',${s.id})">×</button></td>
+    </tr>`).join("");
+
+  // Bills table
+  const b1 = state.bills.filter(b=>b.day<=15).reduce((s,b)=>s+(+b.amt||0),0);
+  const b2 = state.bills.filter(b=>b.day>15).reduce((s,b)=>s+(+b.amt||0),0);
+  document.getElementById("billKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h sage">Total Bills</div><div class="kpi-v">${fmt0(billTot)}</div></div>
+    <div class="kpi"><div class="kpi-h blush">1st–15th (Check #1)</div><div class="kpi-v">${fmt0(b1)}</div></div>
+    <div class="kpi"><div class="kpi-h sage">16th–31st (Check #2)</div><div class="kpi-v">${fmt0(b2)}</div></div>
+  `;
+  document.getElementById("billTbody").innerHTML = [...state.bills].sort((a,b)=>a.day-b.day).map(b=>`
+    <tr>
+      <td><strong>${b.name}</strong></td><td>${b.cat}</td><td class="num">Day ${b.day}</td>
+      <td>${b.day<=15?"1st–15th (Check 1)":"16th–31st (Check 2)"}</td>
+      <td class="num"><strong>${fmt(b.amt)}</strong></td>
+      <td><button class="badge ${b.paid?'b-sage':'b-blush'}" style="border:none;cursor:pointer" onclick="togBill(${b.id})">${b.paid?'Paid ✓':'Upcoming'}</button></td>
+      <td><button class="del-btn" onclick="delItem('bills',${b.id})">×</button></td>
+    </tr>`).join("");
+
+  // Savings
+  const svTot = state.goals.reduce((s,g)=>s+(+g.cur||0),0);
+  const svTgt = state.goals.reduce((s,g)=>s+(+g.tgt||0),0);
+  document.getElementById("saveTotBadge").textContent = `${fmt0(svTot)} / ${fmt0(svTgt)} Saved`;
+  document.getElementById("saveTbody").innerHTML = state.goals.map(g=>{
+    const pct = g.tgt>0 ? Math.min(100, Math.round(g.cur/g.tgt*100)) : 0;
+    return `<tr>
+      <td><strong>${g.name}</strong></td><td>${g.tp}</td><td class="num"><strong>${fmt0(g.cur)}</strong></td><td class="num">${fmt0(g.tgt)}</td>
+      <td><div class="prog-bg"><div class="prog-fill" style="width:${pct}%"></div></div><small>${pct}%</small></td>
+      <td><input type="number" value="${g.cur}" style="width:95px" onchange="updGoal(${g.id},+this.value)"></td>
+      <td><button class="del-btn" onclick="delItem('goals',${g.id})">×</button></td>
+    </tr>`;
+  }).join("");
+
+  // Net worth
+  document.getElementById("nwBadge").textContent = `Net Worth: ${fmt0(nw)}`;
+  document.getElementById("nwTbody").innerHTML = state.assets.map(a=>`
+    <tr><td><strong>${a.name}</strong></td><td>${a.cat}</td><td class="num"><strong>${fmt0(a.val)}</strong></td>
+    <td><button class="del-btn" onclick="delItem('assets',${a.id})">×</button></td></tr>`).join("") +
+    `<tr style="background:var(--blush-sf)"><td><strong>Total Synced Debt (Liabilities)</strong></td><td>Auto-Linked</td><td class="num"><strong>-${fmt0(totDebt)}</strong></td><td></td></tr>
+     <tr style="background:var(--sage-sf)"><td><strong>NET WORTH</strong></td><td>Assets - Debt</td><td class="num"><strong>${fmt0(nw)}</strong></td><td></td></tr>`;
+
+  // No-Spend & Vault
+  const wins = state.noSpend.filter(x=>x==='win').length;
+  document.getElementById("nsBadge").textContent = `${wins} / 31 Wins`;
+  document.getElementById("nsGrid").innerHTML = state.noSpend.map((st,i)=>`<div class="ns-day ${st==='win'?'win':st==='slip'?'slip':''}" onclick="togNS(${i})">Day ${i+1}<br><small>${st==='win'?'WIN':st==='slip'?'SLIP':'—'}</small></div>`).join("");
+  document.getElementById("pwTbody").innerHTML = state.vault.map(v=>`
+    <tr><td><strong>${v.name}</strong></td><td>${v.usr}</td><td>${v.hint}</td><td><button class="del-btn" onclick="delItem('vault',${v.id})">×</button></td></tr>`).join("");
+}
+
+function delItem(arr,id){ state[arr] = state[arr].filter(x=>x.id!==id); saveAndRender(); }
+function chgSubSt(id,v){ const s=state.subs.find(x=>x.id===id); if(s){s.st=v; saveAndRender();} }
+function togBill(id){ const b=state.bills.find(x=>x.id===id); if(b){b.paid=!b.paid; saveAndRender();} }
+function updGoal(id,v){ const g=state.goals.find(x=>x.id===id); if(g){g.cur=v; saveAndRender();} }
+function togNS(i){ const o={'none':'win','win':'slip','slip':'none'}; state.noSpend[i]=o[state.noSpend[i]||'none']; saveAndRender(); }
+
+function addDebt(){
+  if(!checkDemoAddLimit()) return;
+  const nm = document.getElementById("d_name").value.trim(); if(!nm) return;
+  state.debts.push({id:Date.now(), name:nm, cat:d_cat.value, orig:+d_orig.value||0, cur:+d_cur.value||0, apr:+d_apr.value||0, min:+d_min.value||0, stm:+d_stm.value||1});
+  d_name.value=""; saveAndRender();
+}
+function addSub(){
+  if(!checkDemoAddLimit()) return;
+  const nm = s_name.value.trim(); if(!nm) return;
+  state.subs.push({id:Date.now(), name:nm, cat:s_cat.value, cyc:s_cyc.value, amt:+s_amt.value||0, st:s_st.value, nt:s_nt.value});
+  s_name.value=""; saveAndRender();
+}
+function addBill(){
+  if(!checkDemoAddLimit()) return;
+  const nm = b_name.value.trim(); if(!nm) return;
+  state.bills.push({id:Date.now(), name:nm, cat:b_cat.value, day:+b_day.value||1, amt:+b_amt.value||0, paid:false});
+  b_name.value=""; saveAndRender();
+}
+function addGoal(){
+  if(!checkDemoAddLimit()) return;
+  const nm = sv_name.value.trim(); if(!nm) return;
+  state.goals.push({id:Date.now(), name:nm, tp:sv_tp.value, cur:+sv_cur.value||0, tgt:+sv_tgt.value||0});
+  sv_name.value=""; saveAndRender();
+}
+function addAsset(){
+  if(!checkDemoAddLimit()) return;
+  const nm = a_name.value.trim(); if(!nm) return;
+  state.assets.push({id:Date.now(), name:nm, cat:a_cat.value, val:+a_val.value||0});
+  a_name.value=""; saveAndRender();
+}
+function addVault(){
+  if(!checkDemoAddLimit()) return;
+  const nm = p_name.value.trim(); if(!nm) return;
+  state.vault.push({id:Date.now(), name:nm, usr:p_usr.value, hint:p_hint.value});
+  p_name.value=""; saveAndRender();
+}
+function exportBackup(){
+  if(IS_DEMO){ demoLock("JSON Backup Export"); return; }
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "2027_Financial_Reset_Backup.json"; a.click();
+}
+function importBackup(e){
+  if(IS_DEMO){ demoLock("Backup Import"); return; }
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader(); r.onload = ev => { try{ state = JSON.parse(ev.target.result); saveAndRender(); }catch(err){ alert("Invalid backup JSON file"); } };
+  r.readAsText(f);
+}
+renderAll();
+(function(){
+  const qs = new URLSearchParams(location.search);
+  if(qs.get("theme")==="dark" || state.theme==="dark"){
+    document.body.classList.add("dark");
+    document.getElementById("themeBtn").textContent = "☀ Light Mode";
+    renderAll();
+  }
+  const p = qs.get("tab");
+  if(p){ const b = document.querySelector(`.tab-btn[onclick*="'${p}'"]`); if(b) showTab(p, b); }
+})();
+</script>
+</body>
+</html>
